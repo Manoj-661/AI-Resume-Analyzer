@@ -23,22 +23,31 @@ export default function Home() {
   }, [auth.isAuthenticated, navigate]);
 
   return <main className="bg-[url('/images/bg-main.svg')] bg-cover">
-    
+
     <Navbar />
-    
+
     <section className="main-section">
       <div className="page-heading">
-        <h1>Track Your Applications & Resume Ratings</h1>
-        <h2>Review Your Submissions And Check AI-Powered Feedback</h2>
+        <span className="eyebrow">Application Log</span>
+        <h1>Every submission, scored and on record.</h1>
+        <h2>Review past entries or add a new one to see where it stands.</h2>
       </div>
 
-      { resumes.length > 0 && (
-      <div className="resumes-section">
-        {resumes.map((resume) => (
-          <ResumeCard key={resume.id} resume={resume} />
-        ))}
-      </div>
-    )}
+      { resumes.length > 0 ? (
+        <div className="resumes-section">
+          {resumes.map((resume) => (
+            <ResumeCard key={resume.id} resume={resume} />
+          ))}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center gap-3 border border-dashed border-line py-16 px-8 w-full max-w-lg">
+          <span className="eyebrow">Log is empty</span>
+          <p className="text-ink-600 text-center text-sm">
+            Nothing on record yet — upload a resume to open your first entry.
+          </p>
+        </div>
+      )}
     </section>
   </main>
 }
+

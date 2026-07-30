@@ -18,34 +18,50 @@ const auth = () => {
     }, [auth.isAuthenticated, next])
 
     return (
-        <main className="bg-[url('/images/bg-auth.svg')] bg-cover min-h-screen flex items-center justify-center">
-            <div className="gradient-border shadow-lg">
-                <section className="flex flex-col gap-6 bg-white rounded-2xl p-8 w-[450px]">
-                    <div className="flex flex-col items-center gap-2 text-center">
-                        <h2 className="text-5xl font-bold">Welcome</h2>
-                        <h3 className="text-lg text-gray-600">Log In to Continue Your Job Journey</h3>
+        <main className="min-h-screen flex">
+            {/* Form panel */}
+            <section className="w-full lg:w-[45%] flex items-center justify-center bg-paper px-8">
+                <div className="flex flex-col gap-8 w-full max-w-sm">
+                    <div className="flex flex-col gap-2">
+                        <span className="eyebrow">Resume Ledger</span>
+                        <h2 className="text-4xl font-display italic font-medium text-ink-900">
+                            {auth.isAuthenticated ? "Welcome back" : "Sign in to continue"}
+                        </h2>
+                        <p className="text-sm text-ink-600">
+                            {auth.isAuthenticated
+                                ? "You're signed in and ready to review your applications."
+                                : "Track every application and see exactly how it scores."}
+                        </p>
                     </div>
-                    <div>
-                        {isLoading ? (
-                            <button className="auth-button animate-pulse">
-                                <p>Signing you in...</p>
-                            </button>
-                        ) : (
-                            <>
-                                {auth.isAuthenticated ? (
-                                    <button className="auth-button" onClick={auth.signOut}>
-                                        <p>Log Out</p>
-                                    </button>
-                                ) : (
-                                    <button className="auth-button" onClick={auth.signIn}>
-                                        <p>Log In</p>
-                                    </button>
-                                )}
-                            </>
-                        )}
-                    </div>
-                </section>
-            </div>
+
+                    {isLoading ? (
+                        <button className="auth-button animate-pulse">
+                            <p>Signing you in…</p>
+                        </button>
+                    ) : auth.isAuthenticated ? (
+                        <button className="auth-button" onClick={auth.signOut}>
+                            <p>Log Out</p>
+                        </button>
+                    ) : (
+                        <button className="auth-button" onClick={auth.signIn}>
+                            <p>Log In</p>
+                        </button>
+                    )}
+
+                    <p className="eyebrow">No spam. No resume storage you don't control.</p>
+                </div>
+            </section>
+
+            {/* Brand panel */}
+            <section
+                className="hidden lg:flex w-[55%] items-end p-12 bg-ink-900 bg-[url('/images/bg-auth.svg')] bg-cover bg-center"
+            >
+                <div className="max-w-sm">
+                    <p className="font-display italic text-3xl text-paper leading-snug">
+                        "Every application, logged and scored — so you know exactly where you stand."
+                    </p>
+                </div>
+            </section>
         </main>
     )
 }
