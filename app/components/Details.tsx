@@ -4,7 +4,7 @@ import {
   AccordionContent,
   AccordionHeader,
   AccordionItem,
-} from "./Accordion";
+} from "../components/Accordion";
 
 const getTier = (score: number) => {
   if (score > 69) return { label: "Strong", color: "#254d4a" };
